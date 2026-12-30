@@ -46,8 +46,13 @@ def train_sgd(X_train, y_train_5, random_state=42):
     sgd_clf.fit(X_train, y_train_5)
     return sgd_clf
 
-# Step 4 - cross_val_predictions (not yet solved)
-# TODO: implement
+# Step 4 - cross_val_predictions
+from sklearn.base import clone
+from sklearn.model_selection import cross_val_predict
+
+
+def cross_val_predictions(clf, X, y, cv=3, method="predict"):
+    return cross_val_predict(clone(clf), X, y, cv=cv, method=method)
 
 # Step 5 - confusion_counts (not yet solved)
 # TODO: implement

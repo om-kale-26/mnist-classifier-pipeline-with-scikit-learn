@@ -37,8 +37,14 @@ def load_mnist(n_train=10000, n_test=2000):
 def binary_target(y, digit=5):
     return np.asarray(y) == digit
 
-# Step 3 - train_sgd (not yet solved)
-# TODO: implement
+# Step 3 - train_sgd
+from sklearn.linear_model import SGDClassifier
+
+
+def train_sgd(X_train, y_train_5, random_state=42):
+    sgd_clf = SGDClassifier(random_state=random_state)
+    sgd_clf.fit(X_train, y_train_5)
+    return sgd_clf
 
 # Step 4 - cross_val_predictions (not yet solved)
 # TODO: implement

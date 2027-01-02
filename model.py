@@ -109,8 +109,22 @@ def evaluate_at_threshold(y_true, scores, threshold):
         "positives": int(y_pred.sum())
     }
 
-# Step 9 - roc_auc (not yet solved)
-# TODO: implement
+# Step 9 - roc_auc
+from sklearn.metrics import roc_auc_score, roc_curve
+
+
+def roc_auc(y_true, scores):
+    auc = float(roc_auc_score(y_true, scores))
+    fpr, tpr, _ = roc_curve(y_true, scores)
+
+    # First index on the ROC curve where true positive rate (recall) >= 0.9
+    idx = next(i for i, val in enumerate(tpr) if val >= 0.9)
+    fpr_at_recall_90 = float(fpr[idx])
+
+    return {
+        "auc": auc,
+        "fpr_at_recall_90": fpr_at_recall_90,
+    }
 
 # Step 10 - multiclass_pipeline (not yet solved)
 # TODO: implement

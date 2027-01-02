@@ -81,8 +81,21 @@ def precision_recall_f1(y_true, y_pred):
 
     return (precision,recall,f1)
 
-# Step 7 - threshold_for_precision (not yet solved)
-# TODO: implement
+# Step 7 - threshold_for_precision
+import numpy as np
+from sklearn.metrics import precision_recall_curve
+
+
+def threshold_for_precision(y_true, y_scores, target=0.90):
+    precisions, _, thresholds = precision_recall_curve(y_true, y_scores)
+    valid_precisions = precisions[:-1]
+
+    matches = np.flatnonzero(valid_precisions >= target)
+    if matches.size == 0:
+        return float(thresholds[-1])
+
+    # Lowest threshold that meets target_precision (highest recall among valid points)
+    return float(thresholds[matches[0]])
 
 # Step 8 - evaluate_at_threshold (not yet solved)
 # TODO: implement

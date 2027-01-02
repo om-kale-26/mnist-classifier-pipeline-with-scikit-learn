@@ -54,8 +54,21 @@ from sklearn.model_selection import cross_val_predict
 def cross_val_predictions(clf, X, y, cv=3, method="predict"):
     return cross_val_predict(clone(clf), X, y, cv=cv, method=method)
 
-# Step 5 - confusion_counts (not yet solved)
-# TODO: implement
+# Step 5 - confusion_counts
+from sklearn.metrics import confusion_matrix
+
+
+def confusion_counts(y_true, y_pred):
+    # TODO: {'TN': ..., 'FP': ..., 'FN': ..., 'TP': ...} from confusion_matrix(labels=[False, True]).
+    cm = confusion_matrix(y_true, y_pred)
+
+    tn, fp, fn, tp = cm.ravel()
+    return {
+        "TN": int(tn),
+        "FP": int(fp),
+        "FN": int(fn),
+        "TP": int(tp)
+    }
 
 # Step 6 - precision_recall_f1 (not yet solved)
 # TODO: implement

@@ -70,8 +70,16 @@ def confusion_counts(y_true, y_pred):
         "TP": int(tp)
     }
 
-# Step 6 - precision_recall_f1 (not yet solved)
-# TODO: implement
+# Step 6 - precision_recall_f1
+from sklearn.metrics import f1_score, precision_score, recall_score
+
+def precision_recall_f1(y_true, y_pred):
+    # TODO: (precision, recall, f1) via sklearn.metrics with zero_division=0.
+    precision = float(precision_score(y_true, y_pred, zero_division=0))
+    recall = float(recall_score(y_true, y_pred, zero_division = 0))
+    f1 = float(f1_score(y_true, y_pred, zero_division=0))
+
+    return (precision,recall,f1)
 
 # Step 7 - threshold_for_precision (not yet solved)
 # TODO: implement

@@ -97,8 +97,17 @@ def threshold_for_precision(y_true, y_scores, target=0.90):
     # Lowest threshold that meets target_precision (highest recall among valid points)
     return float(thresholds[matches[0]])
 
-# Step 8 - evaluate_at_threshold (not yet solved)
-# TODO: implement
+# Step 8 - evaluate_at_threshold
+def evaluate_at_threshold(y_true, scores, threshold):
+    y_pred = scores >= threshold
+    precision, recall, f1 = precision_recall_f1(y_true, y_pred)
+
+    return {
+        "precision" : precision,
+        "recall": recall,
+        "f1": f1,
+        "positives": int(y_pred.sum())
+    }
 
 # Step 9 - roc_auc (not yet solved)
 # TODO: implement
